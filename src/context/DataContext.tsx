@@ -109,10 +109,19 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     fetchAll();
   }, [fetchAll]);
 
-  // Polling fallback (pengganti realtime Supabase)
+  // Polling hemat kuota: hanya saat tab terlihat; tab tersembunyi/ditutup
+  // membiarkan Neon scale-to-zero (kalau polling jalan terus, kuota Free habis).
   useEffect(() => {
-    const interval = setInterval(() => fetchAll(true), 15000);
-    return () => clearInterval(interval);
+    const POLL_MS = 60_000;
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') fetchAll(true);
+    };
+    const interval = setInterval(onVisible, POLL_MS);
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      clearInterval(interval);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
   }, [fetchAll]);
 
   // No-op handlers for public mode

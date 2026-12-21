@@ -6,6 +6,7 @@ import { verifyMediaSignature } from '../server/media-sign.js';
 // Menyajikan blob base64 dari database sebagai file gambar/video asli.
 // Tabel & kolom dibatasi whitelist supaya nama kolom tidak bisa diinjeksi.
 // Video hanya bisa diambil lewat URL bertanda tangan yang berumur pendek.
+// Kalau DB utama gagal, baca dari DB mirror (DATABASE_URL_FALLBACK).
 const COLUMNS: Record<string, string[]> = {
   students: ['photo', 'photo_large', 'photo_sd', 'photo_smp'],
   moments: ['image'],
@@ -23,6 +24,12 @@ const ALLOWED_MIME = new Set([
   'video/webm',
   'video/quicktime',
 ]);
+
+async function fetchValue(connectionString: string, t: string, c: string, id: string) {
+  const sql = neon(connectionString);
+  const rows = await sql.query(`select ${c} as v from ${t} where id::text = $1 limit 1`, [id]);
+  return (rows[0] as { v?: string } | undefined)?.v;
+}
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   const t = String(req.query.t ?? '');
@@ -48,13 +55,32 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     }
   }
 
+  let value: string | undefined;
+  let source = 'primary';
   try {
-    const sql = neon(connectionString);
-    const rows = await sql.query(`select ${c} as v from ${t} where id::text = $1 limit 1`, [id]);
-    const value = (rows[0] as { v?: string } | undefined)?.v;
+    value = await fetchValue(connectionString, t, c, id);
+  } catch (primaryErr) {
+    const fallback = process.env.DATABASE_URL_FALLBACK;
+    if (!fallback) {
+      console.error('[api/media]', primaryErr);
+      return res.status(500).json({ error: 'Gagal memuat media' });
+    }
+    try {
+      value = await fetchValue(fallback, t, c, id);
+      source = 'mirror';
+    } catch (fallbackErr) {
+      console.error('[api/media] primary:', primaryErr);
+      console.error('[api/media] fallback:', fallbackErr);
+      return res.status(500).json({ error: 'Gagal memuat media' });
+    }
+  }
+
+  try {
     if (typeof value !== 'string') {
       return res.status(404).end();
     }
+
+    res.setHeader('X-Data-Source', source);
 
     const match = value.match(/^data:([^;,]+)(;base64)?,([\s\S]*)$/);
     if (!match) {

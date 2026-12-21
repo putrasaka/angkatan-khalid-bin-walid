@@ -1,0 +1,35 @@
+name: Mirror DB
+
+# Sinkronisasi DB utama -> DB mirror tiap 15 menit.
+# Butuh secret repo: DATABASE_URL (utama) dan DATABASE_URL_MIRROR.
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: mirror-db
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PG_IMAGE: postgres:18 # samakan dengan versi server Neon (saat ini 18.x)
+    steps:
+      - name: Dump primary
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          test -n "$DATABASE_URL" || { echo "Secret DATABASE_URL belum diisi"; exit 1; }
+          docker run --rm -e DATABASE_URL -v "$PWD:/work" "$PG_IMAGE" \
+            sh -c 'pg_dump "$DATABASE_URL" --no-owner --no-privileges --format=custom -f /work/mirror.dump'
+
+      - name: Restore ke mirror (atomik)
+        env:
+          DATABASE_URL_MIRROR: ${{ secrets.DATABASE_URL_MIRROR }}
+        run: |
+          test -n "$DATABASE_URL_MIRROR" || { echo "Secret DATABASE_URL_MIRROR belum diisi"; exit 1; }
+          docker run --rm -e DATABASE_URL_MIRROR -v "$PWD:/work" "$PG_IMAGE" \
+            sh -c 'pg_restore --clean --if-exists --no-owner --no-privileges --single-transaction -d "$DATABASE_URL_MIRROR" /work/mirror.dump'
