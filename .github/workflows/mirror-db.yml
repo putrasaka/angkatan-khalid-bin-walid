@@ -24,7 +24,7 @@ jobs:
         run: |
           test -n "$DATABASE_URL" || { echo "Secret DATABASE_URL belum diisi"; exit 1; }
           docker run --rm -e DATABASE_URL -v "$PWD:/work" "$PG_IMAGE" \
-            sh -c 'pg_dump "$DATABASE_URL" --no-owner --no-privileges --format=custom -f /work/mirror.dump'
+            sh -c 'pg_dump "$DATABASE_URL" --no-owner --no-privileges --schema=public --format=custom -f /work/mirror.dump'
 
       - name: Restore ke mirror (atomik)
         env:
