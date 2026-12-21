@@ -3,3 +3,4 @@ Allow: /
 Disallow: /api/
 
 Sitemap: https://sixwalid.vercel.app/sitemap.xml
+Sitemap: https://sixwalid.vercel.app/sitemap-sections.xml
