@@ -2,6 +2,7 @@ import React, { createContext, useContext, useState, useEffect, useCallback, use
 import { Student, Moment, GraduationData, VideoMoment } from '../types';
 import { STUDENTS, MOMENTS_FEED, GRADUATION_DATA, VIDEO_MOMENTS } from '../data/dummyData';
 import { mapStudentRow, mapMomentRow, mapVideoRow, mapGalleryRow, mapGraduationInfo } from '../lib/mappers';
+import { prefetchImages } from '../lib/imagePrefetch';
 
 export interface ToastNotification {
   id: string;
@@ -78,15 +79,21 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setStudents((data.students ?? []).map(mapStudentRow));
       setMoments((data.moments ?? []).map(mapMomentRow));
       setVideoMoments((data.videos ?? []).map(mapVideoRow));
-      setGraduationData(
-        data.graduationInfo
-          ? mapGraduationInfo(
-              data.graduationInfo,
-              data.graduates ?? [],
-              (data.gallery ?? []).map(mapGalleryRow)
-            )
-          : GRADUATION_DATA
-      );
+
+      const graduates = data.graduates ?? [];
+      const gallery = (data.gallery ?? []).map(mapGalleryRow);
+      const nextGraduation = data.graduationInfo
+        ? mapGraduationInfo(data.graduationInfo, graduates, gallery)
+        : GRADUATION_DATA;
+      setGraduationData(nextGraduation);
+
+      prefetchImages([
+        ...(data.students ?? []).flatMap((row: any) => [row.photo, row.photo_large, row.photo_sd, row.photo_smp]),
+        ...(data.moments ?? []).map((row: any) => row.image),
+        ...gallery.map((g) => g.image),
+        nextGraduation.mainBanner,
+        ...(data.videos ?? []).map((row: any) => row.poster_url),
+      ]);
 
       didFallback.current = false;
       isFirstLoad.current = false;
