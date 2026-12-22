@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useDataStore } from '../context/DataContext';
 import { PhotoLightboxModal } from './PhotoLightboxModal';
+import { SmartImage } from './SmartImage';
 import { motion } from 'motion/react';
 import { MapPin, Calendar, Users, Award, Search, CheckCircle2, Maximize2 } from 'lucide-react';
 
@@ -68,7 +69,7 @@ export const GraduationSection: React.FC = () => {
       {/* 1. Banner */}
       <div className="w-full relative overflow-hidden border-y border-[#4B4038] shadow-xl bg-[#202940] mb-8 sm:mb-10 group">
         <div className="relative h-64 sm:h-80 md:h-96 lg:h-[440px] xl:h-[480px] w-full">
-          <img src={graduationData.mainBanner} alt="Wisuda Angkatan Khalid Bin Walid" className="w-full h-full object-cover object-center group-hover:scale-102 transition-transform duration-700" />
+          <SmartImage src={graduationData.mainBanner} alt="Wisuda Angkatan Khalid Bin Walid" eager className="w-full h-full object-cover object-center group-hover:scale-102 transition-transform duration-700" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#202940] via-[#202940]/50 to-transparent" />
           <div className="absolute inset-0 flex flex-col justify-end p-5 sm:p-8 md:p-10 max-w-7xl mx-auto">
             <span className="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-[#CAAA98] mb-1">{graduationData.cohortName}</span>
@@ -131,7 +132,7 @@ export const GraduationSection: React.FC = () => {
           <div ref={galleryScrollRef} onMouseEnter={() => setGalleryPaused(true)} onMouseLeave={() => setGalleryPaused(false)} onTouchStart={handleGalleryTouchStart} onTouchEnd={handleGalleryTouchEnd} className="flex items-stretch gap-4 sm:gap-5 overflow-x-auto pb-4 pt-1 select-none no-scrollbar" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
             {displayGallery.map((item, idx) => (
               <div key={`${item.id}-${idx}`} onClick={() => setLightboxPhoto({ image: item.image, title: 'Dokumentasi Wisuda', caption: item.caption })} className="group flex-none w-64 sm:w-72 md:w-80 bg-[#202940] border border-[#4B4038] hover:border-[#CAAA98] rounded-2xl overflow-hidden shadow-md cursor-pointer transition-all duration-300 hover:-translate-y-1 flex flex-col">
-                <div className="relative h-44 sm:h-48 w-full overflow-hidden"><img src={item.image} alt={item.caption} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /><div className="absolute inset-0 bg-gradient-to-t from-[#202940] via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity" /><div className="absolute top-2.5 right-2.5 p-1 rounded-lg bg-[#202940]/80 text-[#CAAA98] opacity-0 group-hover:opacity-100 transition-opacity"><Maximize2 className="w-3.5 h-3.5" /></div></div>
+                <div className="relative h-44 sm:h-48 w-full overflow-hidden"><SmartImage src={item.image} alt={item.caption} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /><div className="absolute inset-0 bg-gradient-to-t from-[#202940] via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity" /><div className="absolute top-2.5 right-2.5 p-1 rounded-lg bg-[#202940]/80 text-[#CAAA98] opacity-0 group-hover:opacity-100 transition-opacity"><Maximize2 className="w-3.5 h-3.5" /></div></div>
                 <div className="p-3.5 flex-1 flex items-center"><p className="text-xs font-semibold text-[#CAAA98] group-hover:text-white transition-colors line-clamp-2">{item.caption}</p></div>
               </div>
             ))}

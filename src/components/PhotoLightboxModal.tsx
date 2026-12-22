@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { X, ZoomIn } from 'lucide-react';
+import { SmartImage } from './SmartImage';
 
 interface PhotoLightboxModalProps {
   image: string | null;
@@ -61,9 +62,11 @@ export const PhotoLightboxModal: React.FC<PhotoLightboxModalProps> = ({
 
         {/* Image Display */}
         <div className="relative max-h-[70vh] flex items-center justify-center bg-black/40 overflow-hidden">
-          <img
+          <SmartImage
             src={image}
             alt={title}
+            eager
+            wrapperClassName="relative block w-full min-h-[240px] flex items-center justify-center"
             className="w-full h-auto max-h-[70vh] object-contain"
           />
         </div>

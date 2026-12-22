@@ -3,6 +3,7 @@ import { useDataStore } from '../context/DataContext';
 import { AnimatePresence, motion } from 'motion/react';
 import { Clock, Calendar, Play } from 'lucide-react';
 import { VideoPlayerModal } from './VideoPlayerModal';
+import { SmartImage } from './SmartImage';
 import type { VideoMoment } from '../types';
 
 export const VideoMomentsSection: React.FC = () => {
@@ -50,9 +51,9 @@ export const VideoMomentsSection: React.FC = () => {
       ) : (
         <div ref={containerRef} onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)} className="flex items-stretch gap-4 sm:gap-5 overflow-x-auto pb-4 pt-1 select-none no-scrollbar cursor-grab active:cursor-grabbing" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
           {videoMoments.map((item, idx) => (
-            <button key={item.id} id={`video-card-${item.id}`} onClick={() => setSelectedVideo(item)} aria-label={`Putar video: ${item.title}`} className="group flex-none w-[280px] sm:w-[330px] md:w-[360px] text-left bg-[#202940] border border-[#4B4038] hover:border-[#CAAA98] rounded-2xl overflow-hidden shadow-lg transition-all duration-300 flex flex-col snap-start focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CAAA98]">
+            <div key={item.id} id={`video-card-${item.id}`} role="button" tabIndex={0} onClick={() => setSelectedVideo(item)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedVideo(item); } }} aria-label={`Putar video: ${item.title}`} className="group flex-none w-[280px] sm:w-[330px] md:w-[360px] text-left bg-[#202940] border border-[#4B4038] hover:border-[#CAAA98] rounded-2xl overflow-hidden shadow-lg transition-all duration-300 flex flex-col snap-start focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CAAA98] cursor-pointer">
               <div className="relative w-full aspect-video bg-black/60 overflow-hidden">
-                {item.posterUrl ? <img src={item.posterUrl} alt={item.title} loading="lazy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" /> : null}
+                {item.posterUrl ? <SmartImage src={item.posterUrl} alt={item.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" /> : null}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent transition-opacity duration-300 group-hover:from-black/60" />
                 <div className="absolute inset-0 grid place-items-center">
                   <span className="grid place-items-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#202940]/70 border border-[#CAAA98]/60 backdrop-blur-sm transition-all duration-300 group-hover:scale-110 group-hover:bg-[#CAAA98]">
@@ -64,7 +65,7 @@ export const VideoMomentsSection: React.FC = () => {
               <div className="p-4 flex-1 flex flex-col justify-between">
                 <div className="space-y-1.5"><div className="flex items-center gap-1.5 text-xs text-[#9A8678]"><Calendar className="w-3 h-3 text-[#CAAA98]" /><span>{item.date}</span></div><h3 className="text-sm sm:text-base font-bold text-[#CAAA98] group-hover:text-white transition-colors leading-snug">{item.title}</h3><p className="text-xs text-[#9A8678] leading-relaxed line-clamp-2">{item.description}</p></div>
               </div>
-            </button>
+            </div>
           ))}
         </div>
       )}

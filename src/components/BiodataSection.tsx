@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { useDataStore } from '../context/DataContext';
 import { Student } from '../types';
 import { StudentDetailModal } from './StudentDetailModal';
+import { SmartImage } from './SmartImage';
 import { motion } from 'motion/react';
 
 export const BiodataSection: React.FC = () => {
@@ -63,7 +64,7 @@ export const BiodataSection: React.FC = () => {
           {displayStudents.map((student, idx) => (
             <div key={`${student.id}-${idx}`} id={`mini-card-${student.id}-${idx}`} onClick={() => setSelectedStudent(student)} className="group flex-none w-[198px] flex flex-col items-center text-center cursor-pointer transition-transform duration-300 hover:-translate-y-1">
               <div className="relative w-[198px] h-[264px] rounded-xl overflow-hidden shadow-md mb-3 border border-[#4B4038]/60 group-hover:border-[#CAAA98] transition-colors">
-                <img src={student.photo} alt={student.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <SmartImage src={student.photo} alt={student.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 <div className="absolute inset-0 bg-black/15 group-hover:bg-transparent transition-colors" />
               </div>
               <h3 className="text-sm sm:text-base font-bold text-[#CAAA98] group-hover:text-white transition-colors line-clamp-1 mb-1 w-full px-1">{student.name}</h3>

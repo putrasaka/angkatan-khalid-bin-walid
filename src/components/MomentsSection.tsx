@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useDataStore } from '../context/DataContext';
 import { PhotoLightboxModal } from './PhotoLightboxModal';
+import { SmartImage } from './SmartImage';
 import { motion } from 'motion/react';
 import { Calendar } from 'lucide-react';
 
@@ -39,7 +40,7 @@ export const MomentsSection: React.FC = () => {
             {moments.map((moment) => (
               <article key={moment.id} id={`moment-card-${moment.id}`} className="bg-transparent border-0 shadow-none flex flex-col group transition-all duration-300">
                 <div className="relative h-48 sm:h-52 md:h-56 lg:h-60 2xl:h-64 w-full rounded-2xl overflow-hidden cursor-pointer border border-[#4B4038]/60 group-hover:border-[#CAAA98]/60 transition-colors" onClick={() => setSelectedPhoto({ image: moment.image, title: moment.title, caption: moment.story })}>
-                  <img src={moment.image} alt={moment.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <SmartImage src={moment.image} alt={moment.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#202940]/70 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity" />
                 </div>
                 <div className="pt-4 pb-1 px-0 bg-transparent flex-1 flex flex-col">

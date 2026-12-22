@@ -5,6 +5,7 @@ import { COHORT_INFO, HOME_CAROUSEL_SLIDES } from '../data/dummyData';
 import { useDataStore } from '../context/DataContext';
 import { VisitorInfo } from '../types';
 import { AnimatedCounter } from './AnimatedCounter';
+import { SmartImage } from './SmartImage';
 
 interface HomeSectionProps {
   visitor: VisitorInfo | null;
@@ -28,6 +29,8 @@ export const HomeSection: React.FC<HomeSectionProps> = ({ visitor }) => {
     : HOME_CAROUSEL_SLIDES;
 
   const totalSlides = carouselSlides.length;
+  const prevSlide = totalSlides > 0 ? (currentSlide - 1 + totalSlides) % totalSlides : 0;
+  const nextSlide = totalSlides > 0 ? (currentSlide + 1) % totalSlides : 0;
 
   // Safety: if admin deletes moments and index becomes out of range
   useEffect(() => {
@@ -81,15 +84,16 @@ export const HomeSection: React.FC<HomeSectionProps> = ({ visitor }) => {
               key={slide.id}
               className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${idx === currentSlide ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}`}
             >
-              <motion.img
-                src={slide.image}
-                alt={slide.title}
-                className="w-full h-full object-cover object-center"
-                initial={{ scale: 1 }}
-                animate={idx === currentSlide ? { scale: 1.08 } : { scale: 1 }}
-                transition={idx === currentSlide ? { duration: 6, ease: [0.16, 1, 0.3, 1] } : { duration: 0.7 }}
-              />
-              <div className="absolute inset-0 bg-gradient-to-b from-[#202940]/70 via-transparent to-[#202940]/90" />
+              {(idx === currentSlide || idx === prevSlide || idx === nextSlide) && (
+                <SmartImage
+                  src={slide.image}
+                  alt={slide.title}
+                  eager={idx === 0}
+                  wrapperClassName={idx === currentSlide ? 'kenburns-active' : ''}
+                  className="w-full h-full object-cover object-center"
+                />
+              )}
+              <div className="absolute inset-0 bg-gradient-to-b from-[#202940]/70 via-transparent to-[#202940]/90 pointer-events-none" />
             </div>
           ))}
 

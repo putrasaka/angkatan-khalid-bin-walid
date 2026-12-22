@@ -49,3 +49,31 @@ body {
   scrollbar-width: none; /* Firefox */
 }
 
+/* SmartImage: skeleton shimmer, fade-in, dan efek Ken Burns hero */
+@keyframes smart-img-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+.smart-img-shimmer {
+  background-image: linear-gradient(100deg, rgba(75, 64, 56, 0.25) 20%, rgba(202, 170, 152, 0.16) 40%, rgba(75, 64, 56, 0.25) 60%);
+  background-size: 200% 100%;
+  animation: smart-img-shimmer 1.6s linear infinite;
+}
+@keyframes smart-img-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.smart-img-loaded {
+  animation: smart-img-in 0.5s ease both;
+}
+@keyframes kenburns {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+.kenburns-active {
+  animation: kenburns 6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .smart-img-shimmer, .smart-img-loaded, .kenburns-active { animation: none; }
+}
+

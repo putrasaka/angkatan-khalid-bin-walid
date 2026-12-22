@@ -3,6 +3,7 @@ import { useDataStore } from '../context/DataContext';
 import { Student } from '../types';
 import { motion } from 'motion/react';
 import { Search, AlertCircle, ArrowLeftRight, School, Check } from 'lucide-react';
+import { SmartImage } from './SmartImage';
 
 export const BeforeAfterSection: React.FC = () => {
   const { students, isInitialLoading } = useDataStore();
@@ -83,20 +84,20 @@ export const BeforeAfterSection: React.FC = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div className="space-y-3">
                 <div className="flex items-center justify-between"><span className="px-3 py-1 rounded-lg bg-[#4B4038] text-xs font-bold text-[#CAAA98] uppercase tracking-wider">Before</span><span className="text-xs text-[#9A8678]">Asal: {matchedStudent.previousSchool}</span></div>
-                <div className="relative h-72 sm:h-80 rounded-2xl overflow-hidden border-2 border-[#4B4038] group"><img src={matchedStudent.photoSD} alt={`Foto SD ${matchedStudent.name}`} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /><div className="absolute inset-0 bg-gradient-to-t from-[#202940] via-transparent to-transparent opacity-50" /><div className="absolute bottom-3 left-3 right-3 text-xs font-medium text-[#CAAA98] bg-[#202940]/80 p-2 rounded-xl backdrop-blur-sm">Masa Kecil di {matchedStudent.previousSchool}</div></div>
+                <div className="relative h-72 sm:h-80 rounded-2xl overflow-hidden border-2 border-[#4B4038] group"><SmartImage src={matchedStudent.photoSD} alt={`Foto SD ${matchedStudent.name}`} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /><div className="absolute inset-0 bg-gradient-to-t from-[#202940] via-transparent to-transparent opacity-50" /><div className="absolute bottom-3 left-3 right-3 text-xs font-medium text-[#CAAA98] bg-[#202940]/80 p-2 rounded-xl backdrop-blur-sm">Masa Kecil di {matchedStudent.previousSchool}</div></div>
               </div>
               <div className="space-y-3">
                 <div className="flex items-center justify-between"><span className="px-3 py-1 rounded-lg bg-[#CAAA98] text-xs font-bold text-[#202940] uppercase tracking-wider">After</span><span className="text-xs text-[#9A8678]">Kini di: {matchedStudent.currentSchool}</span></div>
-                <div className="relative h-72 sm:h-80 rounded-2xl overflow-hidden border-2 border-[#CAAA98] group"><img src={matchedStudent.photoSMP} alt={`Foto SMP ${matchedStudent.name}`} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /><div className="absolute inset-0 bg-gradient-to-t from-[#202940] via-transparent to-transparent opacity-50" /><div className="absolute bottom-3 left-3 right-3 text-xs font-medium text-[#CAAA98] bg-[#202940]/80 p-2 rounded-xl backdrop-blur-sm">Kini Bersekolah di {matchedStudent.currentSchool}</div></div>
+                <div className="relative h-72 sm:h-80 rounded-2xl overflow-hidden border-2 border-[#CAAA98] group"><SmartImage src={matchedStudent.photoSMP} alt={`Foto SMP ${matchedStudent.name}`} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /><div className="absolute inset-0 bg-gradient-to-t from-[#202940] via-transparent to-transparent opacity-50" /><div className="absolute bottom-3 left-3 right-3 text-xs font-medium text-[#CAAA98] bg-[#202940]/80 p-2 rounded-xl backdrop-blur-sm">Kini Bersekolah di {matchedStudent.currentSchool}</div></div>
               </div>
             </div>
           ) : (
             <div className="space-y-4">
               <div className="relative h-80 sm:h-96 rounded-2xl overflow-hidden border-2 border-[#CAAA98] select-none">
-                <img src={matchedStudent.photoSMP} alt="Foto SMP / After" className="absolute inset-0 w-full h-full object-cover" />
+                <SmartImage src={matchedStudent.photoSMP} alt="Foto SMP / After" className="w-full h-full object-cover" />
                 <div className="absolute top-4 right-4 z-10 px-3 py-1 rounded-full bg-[#CAAA98] text-[#202940] text-xs font-bold">After (SMP)</div>
                 <div className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: `${sliderPosition}%` }}>
-                  <img src={matchedStudent.photoSD} alt="Foto SD / Before" className="absolute inset-0 w-full h-full object-cover max-w-none" style={{ width: '100%', minWidth: '100%' }} />
+                  <SmartImage src={matchedStudent.photoSD} alt="Foto SD / Before" className="w-full h-full object-cover max-w-none" style={{ width: '100%', minWidth: '100%' }} />
                   <div className="absolute top-4 left-4 z-10 px-3 py-1 rounded-full bg-[#4B4038] text-[#CAAA98] text-xs font-bold">Before (SD)</div>
                 </div>
                 <div className="absolute top-0 bottom-0 w-1 bg-white cursor-ew-resize z-20" style={{ left: `${sliderPosition}%` }}><div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-[#CAAA98] border-2 border-[#202940] text-[#202940] flex items-center justify-center shadow-lg"><ArrowLeftRight className="w-4 h-4" /></div></div>

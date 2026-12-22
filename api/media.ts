@@ -104,7 +104,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     res.setHeader('Content-Type', mime);
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Accept-Ranges', 'bytes');
-    res.setHeader('Cache-Control', isVideo ? 'private, no-store' : 'public, max-age=86400');
+    res.setHeader('Cache-Control', isVideo ? 'private, no-store' : 'public, max-age=604800, s-maxage=2592000, stale-while-revalidate=86400');
 
     // Video butuh dukungan Range agar bisa di-seek (Safari menolak tanpa ini).
     const range = req.headers.range;

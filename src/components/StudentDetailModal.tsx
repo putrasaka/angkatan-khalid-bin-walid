@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Student } from '../types';
 import { X, Instagram, Heart, Award, Quote, MessageSquare, Briefcase, Sparkles } from 'lucide-react';
+import { SmartImage } from './SmartImage';
 
 interface StudentDetailModalProps {
   student: Student | null;
@@ -60,9 +61,10 @@ export const StudentDetailModal: React.FC<StudentDetailModalProps> = ({ student,
           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 pb-6 border-b border-[#4B4038]">
             {/* Foto Besar */}
             <div className="relative w-36 h-44 sm:w-44 sm:h-52 rounded-2xl overflow-hidden border-2 border-[#CAAA98] shadow-xl shrink-0 group">
-              <img
+              <SmartImage
                 src={student.photoLarge}
                 alt={student.name}
+                eager
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
             </div>

@@ -60,8 +60,10 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const isFirstLoad = useRef(true);
   const didFallback = useRef(false);
+  const lastFetchRef = useRef(0);
 
   const fetchAll = useCallback(async (silent = false) => {
+    lastFetchRef.current = Date.now();
     if (isFirstLoad.current) {
       setIsInitialLoading(true);
     } else if (!silent) {
@@ -113,14 +115,21 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   // membiarkan Neon scale-to-zero (kalau polling jalan terus, kuota Free habis).
   useEffect(() => {
     const POLL_MS = 60_000;
-    const onVisible = () => {
-      if (document.visibilityState === 'visible') fetchAll(true);
+    const onWake = () => {
+      if (document.visibilityState !== 'visible') return;
+      // Hindari request dobel tepat setelah load awal.
+      if (Date.now() - lastFetchRef.current < 2000) return;
+      fetchAll(true);
     };
-    const interval = setInterval(onVisible, POLL_MS);
-    document.addEventListener('visibilitychange', onVisible);
+    const interval = setInterval(onWake, POLL_MS);
+    document.addEventListener('visibilitychange', onWake);
+    window.addEventListener('focus', onWake);
+    window.addEventListener('pageshow', onWake);
     return () => {
       clearInterval(interval);
-      document.removeEventListener('visibilitychange', onVisible);
+      document.removeEventListener('visibilitychange', onWake);
+      window.removeEventListener('focus', onWake);
+      window.removeEventListener('pageshow', onWake);
     };
   }, [fetchAll]);
 
